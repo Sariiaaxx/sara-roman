@@ -1,6 +1,7 @@
-package com.uem.insw;
+package com.uem.insw.Model;
 
 import java.util.List;
+
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class Order {

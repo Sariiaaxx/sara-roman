@@ -1,4 +1,4 @@
-package com.uem.insw;
+package com.uem.insw.Model;
 
 import java.util.List;
 

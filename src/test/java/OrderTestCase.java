@@ -5,8 +5,8 @@ import java.util.List;
 import java.util.ArrayList;
 
 
-import com.uem.insw.Article;
-import com.uem.insw.Order;
+import com.uem.insw.Model.Article;
+import com.uem.insw.Model.Order;
 
 
 public class OrderTestCase {
