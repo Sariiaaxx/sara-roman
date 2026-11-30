@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import com.uem.insw.Searcher;
+import com.uem.insw.Model.Searcher;
 
 public class SearcherTestCase {
     Searcher searcher;
