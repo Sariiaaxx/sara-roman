@@ -6,13 +6,12 @@
 
     <groupId>com.uem.insw</groupId>
     <artifactId>sararoman</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <version>1.0</version> 
 
     <properties>
         <junit.jupiter.version>5.11.0</junit.jupiter.version>
         <junit.platform.version>1.11.0</junit.platform.version>
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
+        <maven.compiler.release>17</maven.compiler.release>
 
     </properties>
     <dependencies>
