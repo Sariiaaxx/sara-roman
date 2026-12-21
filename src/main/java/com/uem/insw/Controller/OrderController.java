@@ -3,9 +3,12 @@ package com.uem.insw.Controller;
 import java.io.IOException;
 import java.util.List;
 
+import javax.swing.SwingWorker;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.uem.insw.Model.ExchangeRateService;
 import com.uem.insw.Model.Order;
 import com.uem.insw.Model.OrderRepository;
 import com.uem.insw.Model.Searcher;
@@ -14,7 +17,6 @@ import com.uem.insw.View.OrderView;
 public class OrderController {
 
     private static final Logger log = LoggerFactory.getLogger(OrderController.class);
-    private static final double RATE = 1.162976;
 
     // Atributo de clase OrderView
     private OrderView view;
@@ -24,6 +26,8 @@ public class OrderController {
     private Searcher searcher;
     // Acceso al fichero JSON
     private OrderRepository repository;
+    // Servicio externo para el tipo de cambio EUR/USD
+    private ExchangeRateService exchangeService = new ExchangeRateService();
 
     public OrderController(OrderView view, List<Order> orders, OrderRepository repository) {
         this.view = view;
@@ -56,6 +60,30 @@ public class OrderController {
         return null;
     }
 
+    /**
+     * Muestra el pedido consultando el tipo de cambio actual en segundo plano
+     * para no bloquear la interfaz. Si el servicio falla, se muestra solo en euros.
+     */
+    private void showOrder(Order order) {
+        new SwingWorker<Double, Void>() {
+            @Override
+            protected Double doInBackground() throws Exception {
+                return exchangeService.getEurUsdRate();
+            }
+
+            @Override
+            protected void done() {
+                Double rate = null;
+                try {
+                    rate = get();
+                } catch (Exception ex) {
+                    log.warn("No se pudo obtener el tipo de cambio", ex);
+                }
+                view.displayOrder(order, rate);
+            }
+        }.execute();
+    }
+
     private void searchOrder() {
         String id = view.getSearchId();
 
@@ -67,7 +95,7 @@ public class OrderController {
         Order foundOrder = findById(id);
 
         if (foundOrder != null) {
-            view.displayOrder(foundOrder, RATE);
+            showOrder(foundOrder);
             log.info("Pedido encontrado: {}", id);
         } else {
             view.displayMessage("Order not found.");
@@ -107,7 +135,7 @@ public class OrderController {
 
         view.displayOrderIds(orders);
         view.setSearchId(newOrder.getId());
-        view.displayOrder(newOrder, RATE);
+        showOrder(newOrder);
         log.info("Pedido creado: {}", newOrder.getId());
     }
 

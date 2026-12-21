@@ -38,6 +38,12 @@ public class OrderView extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout(5, 5));
 
+        // Icono de la aplicación (src/main/resources/app.png)
+        java.net.URL iconUrl = OrderView.class.getResource("/app.png");
+        if (iconUrl != null) {
+            setIconImage(new javax.swing.ImageIcon(iconUrl).getImage());
+        }
+
         // Zona superior: búsqueda
         JPanel searchPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
         searchPanel.add(new JLabel("Order ID:"));
@@ -104,25 +110,31 @@ public class OrderView extends JFrame {
         }
     }
 
-    public void displayOrder(Order order, double rate) {
+    /** rate = USD por 1 EUR; si es null, el tipo de cambio no está disponible. */
+    public void displayOrder(Order order, Double rate) {
         String texto = "Order " + order.getId() + ":\n";
 
         if (order.getArticles() != null) {
             for (Article a : order.getArticles()) {
-                texto += a.getName() + " x" + a.getCantidad() + " @ " + a.getPrecio() + "$ "
-                        + "(discount " + a.getDescuento() + "%) = " + a.GetDiscountedamount() + "$\n";
+                texto += a.getName() + " x" + a.getCantidad() + " @ " + a.getPrecio() + "€ "
+                        + "(discount " + a.getDescuento() + "%) = " + a.GetDiscountedamount() + "€\n";
             }
         }
 
         double grossTotal = order.GetGrossTotal();
         double discountedTotal = order.GetDiscountedTotal();
 
-        texto += "Gross total: " + grossTotal + "$\n";
-        texto += "Discounted total: " + discountedTotal + "$\n";
+        texto += "Gross total: " + grossTotal + "€\n";
+        texto += "Discounted total: " + discountedTotal + "€\n";
 
-        // Aplicar el factor de conversión
-        texto += "Gross total (USD): " + (grossTotal * rate) + "$\n";
-        texto += "Discounted total (USD): " + (discountedTotal * rate) + "$";
+        // Aplicar el tipo de cambio EUR/USD obtenido del servicio externo
+        if (rate != null) {
+            texto += "Exchange rate EUR/USD: " + rate + "\n";
+            texto += "Gross total (USD): " + (grossTotal * rate) + "$\n";
+            texto += "Discounted total (USD): " + (discountedTotal * rate) + "$";
+        } else {
+            texto += "Importes en USD no disponibles (no se pudo obtener el tipo de cambio).";
+        }
 
         resultArea.setText(texto);
     }
