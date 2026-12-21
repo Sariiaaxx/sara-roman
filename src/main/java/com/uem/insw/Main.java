@@ -1,4 +1,4 @@
-package com.uem.insw.View;
+package com.uem.insw;
 
 import java.util.List;
 
@@ -8,6 +8,7 @@ import org.slf4j.LoggerFactory;
 import com.uem.insw.Controller.OrderController;
 import com.uem.insw.Model.Order;
 import com.uem.insw.Model.OrderRepository;
+import com.uem.insw.View.OrderView;
 
 public class Main {
     // Declaración del logger de Logback
