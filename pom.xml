@@ -6,7 +6,7 @@
 
     <groupId>com.uem.insw</groupId>
     <artifactId>sararoman</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <version>1.0</version> 
 
     <properties>
         <junit.jupiter.version>5.11.0</junit.jupiter.version>
