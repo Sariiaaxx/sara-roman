@@ -60,7 +60,7 @@
             <configuration>
                 <archive>
                     <manifest>
-                        <mainClass>com.uem.Main</mainClass>
+                        <mainClass>com.uem.insw.Main</mainClass>
                     </manifest>
                 </archive>
             </configuration>
